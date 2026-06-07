@@ -1,0 +1,41 @@
+/* src/styles/globals.css */
+html,
+:host {
+  --default-font-family: openSansLocal, openSansLocal Fallback;
+}
+.react-flow-controls-dark .react-flow__controls-button {
+  background-color: #374151 !important;
+  color: #ffffff !important;
+  border: 1px solid #6b7280 !important;
+}
+.react-flow-controls-dark .react-flow__controls-button:hover {
+  background-color: #4b5563 !important;
+}
+.react-flow-controls-light .react-flow__controls-button {
+  background-color: #ffffff !important;
+  color: #374151 !important;
+  border: 1px solid #d1d5db !important;
+}
+.react-flow-controls-light .react-flow__controls-button:hover {
+  background-color: #f9fafb !important;
+}
+.ag-root-wrapper {
+  --ag-border-radius: 0px;
+  --ag-font-size: 16px;
+  --ag-inherited-data-font-size: 16px;
+  font-family: openSansLocal, openSansLocal Fallback !important;
+}
+.ag-root-wrapper .ag-row,
+.ag-root-wrapper .ag-cell {
+  --ag-data-font-size: 16px;
+  font-family: openSansLocal, openSansLocal Fallback !important;
+}
+.ag-header,
+.ag-chart,
+.ag-dnd-ghost,
+.ag-external,
+.ag-popup,
+.ag-root-wrapper {
+  font-family: openSansLocal, openSansLocal Fallback !important;
+}
+/*# sourceMappingURL=index.css.map */

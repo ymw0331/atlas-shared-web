@@ -1,93 +1,362 @@
 # atlas-shared-web
 
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/ymw0331/atlas-shared-web.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab.com/ymw0331/atlas-shared-web/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Shared components, utilities, and types for Atlas Next.js applications.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+
+```bash
+npm install atlas-shared-web
+```
+
+Or link locally for development:
+
+```bash
+# In atlas-shared-web directory
+npm install
+npm run build
+npm link
+
+# In consumer app directory (e.g., atlas-web-network)
+npm link atlas-shared-web
+```
+
+## Package Structure
+
+```
+atlas-shared-web/
+├── src/
+│   ├── components/          # Shared UI components
+│   │   ├── confirm-modal    # Confirmation dialog
+│   │   ├── history-table    # AG Grid history/audit table
+│   │   ├── navbar-logo-brand # Logo with dark/light mode support
+│   │   ├── quantity-input   # +/- quantity selector
+│   │   ├── stepper          # Multi-step progress indicator
+│   │   └── theme-toggle     # Dark/light mode toggle
+│   ├── hooks/               # Shared React hooks (placeholder)
+│   ├── lib/                 # Utilities and configuration
+│   │   ├── config           # API config, enums, options
+│   │   └── colors           # Color mappings & styling utilities
+│   └── types/               # TypeScript type definitions
+│       ├── common           # AuditFields, ClientRef, ActivityItem
+│       ├── config           # AtlasConfig
+│       ├── document         # Document
+│       ├── history          # History
+│       ├── remark           # Remark
+│       └── user             # User
+├── assets/
+│   └── fonts/               # OpenSans font files (.ttf)
+│       ├── OpenSans-Light.ttf
+│       ├── OpenSans-Regular.ttf
+│       ├── OpenSans-Medium.ttf
+│       ├── OpenSans-SemiBold.ttf
+│       ├── OpenSans-Bold.ttf
+│       ├── OpenSans-ExtraBold.ttf
+│       └── (+ italic variants)
+```
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Import Everything from Root
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```typescript
+import {
+  // Components
+  ThemeToggle,
+  NavbarLogoBrand,
+  ConfirmModal,
+  Stepper,
+  QuantityInput,
+  HistoryTable,
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+  // Utilities
+  API_BASE,
+  CASE_STATUS_COLORS,
+  getStatusColor,
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+  // Types
+  AuditFields,
+  History,
+  Document,
+} from "atlas-shared-web";
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Import from Specific Modules
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```typescript
+// Components
+import { Stepper, ConfirmModal, QuantityInput } from "atlas-shared-web/components";
+
+// Utilities and config
+import { API_BASE, BADGE_BASE_CLASS, getStatusColor } from "atlas-shared-web/lib";
+
+// Types
+import type { AuditFields, History, Document, User } from "atlas-shared-web/types";
+```
+
+## Components
+
+### ThemeToggle
+
+Dark/light mode toggle button using next-themes.
+
+```tsx
+import { ThemeToggle } from "atlas-shared-web";
+
+<ThemeToggle />
+```
+
+### NavbarLogoBrand
+
+Logo component with automatic dark/light mode switching. SVG logos are embedded inline.
+
+```tsx
+import { NavbarLogoBrand } from "atlas-shared-web";
+
+<NavbarLogoBrand href="/" width={180} height={32} />
+```
+
+**Props:**
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `href` | `string` | `"/"` | Link destination when clicking logo |
+| `width` | `number` | `180` | Logo width in pixels |
+| `height` | `number` | `32` | Logo height in pixels |
+
+### ConfirmModal
+
+Reusable confirmation dialog.
+
+```tsx
+import { ConfirmModal } from "atlas-shared-web";
+
+<ConfirmModal
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  onConfirm={handleConfirm}
+  title="Delete Item"
+  message="Are you sure you want to delete this item?"
+  confirmText="Delete"
+  confirmColor="danger"
+  isLoading={isDeleting}
+/>
+```
+
+**Props:**
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `isOpen` | `boolean` | required | Controls modal visibility |
+| `onClose` | `() => void` | required | Called when modal is closed |
+| `onConfirm` | `() => void` | required | Called when confirm button is clicked |
+| `title` | `string` | required | Modal title |
+| `message` | `string` | required | Modal message |
+| `confirmText` | `string` | `"Confirm"` | Confirm button text |
+| `cancelText` | `string` | `"Cancel"` | Cancel button text |
+| `confirmColor` | `"primary" \| "success" \| "warning" \| "danger"` | `"primary"` | Confirm button color |
+| `isLoading` | `boolean` | `false` | Shows loading state |
+
+### Stepper
+
+Multi-step progress indicator with animations.
+
+```tsx
+import { Stepper } from "atlas-shared-web";
+
+const steps = [
+  { id: 1, label: "Racks", description: "Configure racks" },
+  { id: 2, label: "Network", description: "Setup connections" },
+  { id: 3, label: "Review", description: "Review and submit" },
+];
+
+<Stepper steps={steps} currentStep={2} />
+```
+
+**Props:**
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `steps` | `Step[]` | required | Array of step objects |
+| `currentStep` | `number` | required | Current active step (1-based) |
+| `showFinalStep` | `boolean` | `true` | Show final checkmark step |
+
+### QuantityInput
+
+Increment/decrement quantity selector.
+
+```tsx
+import { QuantityInput } from "atlas-shared-web";
+
+<QuantityInput
+  value={quantity}
+  onChange={setQuantity}
+  min={0}
+  max={99}
+/>
+```
+
+**Props:**
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `number` | required | Current value |
+| `onChange` | `(value: number) => void` | required | Called when value changes |
+| `min` | `number` | `0` | Minimum value |
+| `max` | `number` | `99` | Maximum value |
+| `disabled` | `boolean` | `false` | Disable the input |
+
+### HistoryTable
+
+AG Grid table for displaying audit history.
+
+```tsx
+import { HistoryTable } from "atlas-shared-web";
+
+<HistoryTable
+  history={historyData}
+  loading={isLoading}
+  emptyMessage="No history found"
+/>
+```
+
+**Props:**
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `history` | `History[]` | required | Array of history records |
+| `loading` | `boolean` | required | Loading state |
+| `emptyMessage` | `string` | `"No history found"` | Message when no data |
+
+## Types
+
+### AuditFields
+
+Base interface for all auditable entities.
+
+```typescript
+interface AuditFields {
+  create_time: string;
+  creater_id: string;
+  creater_name: string;
+  update_time: string;
+  updater_id: string;
+  updater_name: string;
+}
+```
+
+### Other Types
+
+- `ClientRef` - Lightweight client reference
+- `ClientGroupRef` - Lightweight client group reference
+- `ActivityItem` - Activity timeline item
+- `Document` / `DocumentForm` - Document attachment
+- `History` / `HistoryForm` - Audit history
+- `Remark` / `RemarkForm` - Comments/notes
+- `AtlasConfig` / `AtlasConfigForm` - Dynamic configuration
+- `User` / `UserForm` - User entity
+
+## Utilities
+
+### Configuration
+
+```typescript
+import {
+  API_BASE,                    // Default API base URL
+  IDENTITY_API_BASE,       // Access Matrix API URL
+  NETWORK_API_BASE,       // Network API URL
+  APP_OPTIONS,                 // App dropdown options
+  APP_LABELS,                  // App enum to label mapping
+  ROLE_OPTIONS,                // Role dropdown options
+  STATUS_OPTIONS,              // Status dropdown options
+  COUNTRY_OPTIONS,             // Country list
+  REGION_OPTIONS,              // Region list
+} from "atlas-shared-web/lib";
+```
+
+### Color Mappings
+
+```typescript
+import {
+  BADGE_BASE_CLASS,            // Base Tailwind badge classes
+  DEFAULT_COLOR,               // Default gray color
+  CASE_TYPE_COLORS,            // Case type color mapping
+  CASE_STATUS_COLORS,          // Case status color mapping
+  ROLE_COLORS,                 // User role color mapping
+  USER_STATUS_COLORS,          // User status color mapping
+  APP_COLORS,                  // App color mapping
+  RACK_STATUS_COLORS,          // Rack status color mapping
+  RACK_TIER_COLORS,            // Rack tier color mapping
+  CROSS_CONNECT_STATUS_COLORS, // Cross-connect status colors
+  STATUS_CHIP_COLORS,          // HeroUI Chip status colors
+  TIER_CHIP_COLORS,            // HeroUI Chip tier colors
+  getStatusColor,              // Get color with fallback
+  getChipColor,                // Get chip color with fallback
+} from "atlas-shared-web/lib";
+
+// Usage
+const badgeClass = `${BADGE_BASE_CLASS} ${getStatusColor(status, CASE_STATUS_COLORS)}`;
+```
+
+## Assets
+
+The package includes OpenSans font files in `assets/fonts/`.
+
+**Fonts** (`assets/fonts/`):
+- OpenSans font family (12 variants: Light, Regular, Medium, SemiBold, Bold, ExtraBold + italics)
+
+> **Note:** Logos are embedded inline in the `NavbarLogoBrand` component - no need to copy logo files.
+
+## Peer Dependencies
+
+This package requires the following peer dependencies:
+
+```json
+{
+  "@heroicons/react": "^2.2.0",
+  "@heroui/react": "^2.8.1",
+  "next": "^16.0.0",
+  "next-themes": "^0.4.0",
+  "react": "^19.0.0",
+  "react-dom": "^19.0.0"
+}
+```
+
+Optional (for HistoryTable component):
+```json
+{
+  "ag-grid-community": "^35.0.0",
+  "ag-grid-react": "^35.0.0"
+}
+```
+
+## Development
+
+### Build
+
+```bash
+npm run build
+```
+
+### Watch Mode
+
+```bash
+npm run dev
+```
+
+### Type Check
+
+```bash
+npm run typecheck
+```
+
+### Clean
+
+```bash
+npm run clean
+```
+
+## Local Development Workflow
+
+1. Make changes to `atlas-shared-web`
+2. Run `npm run build` to rebuild
+3. Changes are automatically reflected in linked apps
+4. Restart the consumer app's dev server to see changes
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+ISC
